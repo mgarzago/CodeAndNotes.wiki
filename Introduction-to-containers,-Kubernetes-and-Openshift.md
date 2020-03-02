@@ -2,12 +2,12 @@
 
 Dockerfile: 
 
-FROM centos:latest
-MAINTAINER Miguel Delgadillo <mdelgadi@redhat.com>
-ENV JAVA_HOME  /usr/lib/jvm/java
-RUN yum -y update && yum -y install unzip tar && \
-    yum install -y java-1.8.0-openjdk-devel && \
-    yum clean all
+`FROM centos:latest`
+`MAINTAINER Miguel Delgadillo <mdelgadi@redhat.com>`
+`ENV JAVA_HOME  /usr/lib/jvm/java`
+`RUN yum -y update && yum -y install unzip tar && \`
+    `yum install -y java-1.8.0-openjdk-devel && \`
+    `yum clean all`
     
 Donde:
     
@@ -28,5 +28,6 @@ Donde:
 
 `podman run --rm -ti myjava:1.0 /bin/bash`
 
-podman tag myjava:1.0 myjava:latest
-***
+`podman tag myjava:1.0 myjava:latest`
+
+`podman rmi myjava:latest`
