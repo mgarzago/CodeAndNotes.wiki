@@ -103,7 +103,7 @@ Los pasos para subir una imagen:
 1. Crear una cuenta en cualquier registro público. (Ejemplo: Quay.io de Red Hat). 
 2. Crear un repositorio. El path del repositorio tiene el siguiente formato /username/reponame:tag.
 3. Autenticar las credenciales para que podman tenga acceso al registro: `podman login quay.io`
-4. Subir la imagen al repositorio: `podman push <imagename> quay.io/username/reponame:tag `
+4. Subir la imagen al repositorio: `podman push <imagename> quay.io/namespace/repository:tag `
 
 Si se omite la etiqueta `:tag` se guardará por defecto como `latest`.
 
