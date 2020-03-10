@@ -92,6 +92,40 @@ Donde:
 * -p <puertoLocal>:<puertoConenedor> 
 * -mywildfly:lates es la imagen del contenedor.
 
+## Guardar una imagen en un registro público
+
+Existen varios registros públicos, de entre los cuales destacan: Docker Hub, Quay, OpenShift, GCR, Artifactory, entre otros. La idea es poder tener las definiciones de imágenes que se creen en un registro controlado y seguro.
+
+Para subir una imagen a un registro se utiliza el comando `push`. Podman permite subir cualquier imagen a cualquier registro validado por la OCI. 
+
+Los pasos para subir una imagen:
+
+1. Crear una cuenta en cualquier registro público. (Ejemplo: Quay.io de Red Hat). 
+2. Crear un repositorio. El path del repositorio tiene el siguiente formato /username/reponame:tag.
+3. Autenticar las credenciales para que podman tenga acceso al registro: `podman login quay.io`
+4. Subir la imagen al repositorio: `podman push <imagename> quay.io/username/reponame:tag `
+
+Si se omite la etiqueta `:tag` se guardará por defecto como `latest`.
+
+## Skopeo para mover imágenes entre registros, locales, OCI-layout directories
+
+`skopeo` es una utilidad de línea de comandos que realiza varias operaciones en imágenes de contenedor y repositorios de imágenes.
+
+`skopeo` puede trabajar con imágenes OCI, así como con las imágenes originales de Docker v2.
+
+Skopeo trabaja con registros API V2 como los registros Docker, el registro Atomic, los registros privados, los directorios locales y los directorios locales de diseño OCI. Skopeo no requiere que se ejecute un demonio para realizar estas operaciones que consisten en:
+
+* Copiar una imagen desde y hacia varios mecanismos de almacenamiento. Por ejemplo, puede copiar imágenes de un registro a otro, sin requerir privilegios.
+* Inspeccionar una imagen remota que muestre sus propiedades, incluidas sus capas, sin requerir que extraiga la imagen al host.
+* Eliminar una imagen de un repositorio de imágenes.
+* Cuando lo requiera el repositorio, skopeo puede pasar las credenciales y certificados apropiados para la autenticación.
+
+Los pasos para mover una imagen entre dos registros:
+1. Tener dos cuentas en dos registros diferentes con un repositorio creado (Ejemplo Quay y Docker Hub).
+2. Autenticar las credenciales en los registros utilizando podman: `podman login <quay.io/docker.io>`
+3. Copiar la imagen de un registro a otro: `skopeo copy docker://quay.io/username/reponame:tag docker://docker.io/username/reponame:tag`
+4. Verificar movimiento en el registro destinatario. 
+
 ***
 
 # Kubernetes y Openshift
