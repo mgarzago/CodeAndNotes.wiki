@@ -123,7 +123,7 @@ Skopeo trabaja con registros API V2 como los registros Docker, el registro Atomi
 Los pasos para mover una imagen entre dos registros:
 1. Tener dos cuentas en dos registros diferentes con un repositorio creado (Ejemplo Quay y Docker Hub).
 2. Autenticar las credenciales en los registros utilizando podman: `podman login <quay.io/docker.io>`
-3. Copiar la imagen de un registro a otro: `skopeo copy docker://quay.io/username/reponame:tag docker://docker.io/username/reponame:tag`
+3. Copiar la imagen de un registro a otro: `skopeo copy docker://quay.io/namespace/repository:tag docker://docker.io/namespace/repository:tag`
 4. Verificar movimiento en el registro destinatario. 
 
 ***
